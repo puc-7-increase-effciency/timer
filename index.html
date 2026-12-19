@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-base="./">
+<head>
+<meta charset="utf-8">
+<title>Online timer</title>
+<meta name="description" content="Free online countdown timer with an alarm. Opens in your browser on phones and computers, with nothing to install.">
+<script src="/analytics-consent.js?v=2" defer></script>
+<link rel="canonical" href="https://ji1puc.com/timer/">
+<link rel="alternate" hreflang="en" href="https://ji1puc.com/timer/en/">
+<link rel="alternate" hreflang="ja" href="https://ji1puc.com/timer/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://ji1puc.com/timer/zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://ji1puc.com/timer/zh-tw/">
+<link rel="alternate" hreflang="ko" href="https://ji1puc.com/timer/ko/">
+<link rel="alternate" hreflang="es" href="https://ji1puc.com/timer/es/">
+<link rel="alternate" hreflang="pt" href="https://ji1puc.com/timer/pt/">
+<link rel="alternate" hreflang="fr" href="https://ji1puc.com/timer/fr/">
+<link rel="alternate" hreflang="de" href="https://ji1puc.com/timer/de/">
+<link rel="alternate" hreflang="it" href="https://ji1puc.com/timer/it/">
+<link rel="alternate" hreflang="nl" href="https://ji1puc.com/timer/nl/">
+<link rel="alternate" hreflang="sv" href="https://ji1puc.com/timer/sv/">
+<link rel="alternate" hreflang="pl" href="https://ji1puc.com/timer/pl/">
+<link rel="alternate" hreflang="uk" href="https://ji1puc.com/timer/uk/">
+<link rel="alternate" hreflang="ru" href="https://ji1puc.com/timer/ru/">
+<link rel="alternate" hreflang="tr" href="https://ji1puc.com/timer/tr/">
+<link rel="alternate" hreflang="ar" href="https://ji1puc.com/timer/ar/">
+<link rel="alternate" hreflang="fa" href="https://ji1puc.com/timer/fa/">
+<link rel="alternate" hreflang="hi" href="https://ji1puc.com/timer/hi/">
+<link rel="alternate" hreflang="bn" href="https://ji1puc.com/timer/bn/">
+<link rel="alternate" hreflang="id" href="https://ji1puc.com/timer/id/">
+<link rel="alternate" hreflang="ms" href="https://ji1puc.com/timer/ms/">
+<link rel="alternate" hreflang="vi" href="https://ji1puc.com/timer/vi/">
+<link rel="alternate" hreflang="th" href="https://ji1puc.com/timer/th/">
+<link rel="alternate" hreflang="x-default" href="https://ji1puc.com/timer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Online timer">
+<meta property="og:description" content="Free online countdown timer with an alarm. Opens in your browser on phones and computers, with nothing to install.">
+<meta property="og:url" content="https://ji1puc.com/timer/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ff6a4d'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23fff'/%3E%3Cpath d='M16 16V5a11 11 0 0 1 11 11z' fill='%23b3200c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ff6a4d,#2b0f0a);--ink:light-dark(#260a05,#ffe9e2);
+--face:light-dark(#fffaf6,#471b12);--rim:light-dark(#d9432a,#1a0805);
+--slice:light-dark(#b3200c,#ff6a4d);--hub:light-dark(#260a05,#ffe9e2);--hubink:light-dark(#fff,#2b0f0a);
+--soft:light-dark(#ff8f78,#4a1d14);--btn:light-dark(#260a05,#ff6a4d);--btnink:light-dark(#fff,#260a05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Hiragino Sans","Yu Gothic UI","Noto Sans",sans-serif;overflow-x:clip}
+#app{min-height:100%;max-width:1240px;margin:auto;padding:20px max(16px,4vw) 28px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:16px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+h1{margin:0;font:600 clamp(24px,3.4vw,34px)/1.25 Jost,system-ui,sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:center}
+#dial{display:block;width:100%;max-width:min(580px,76vh);aspect-ratio:1;margin:auto;touch-action:none;cursor:grab;border-radius:50%;direction:ltr;user-select:none;-webkit-user-select:none}
+#dial text{font:600 21px Jost,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+#dial #unit{font:600 14px system-ui,sans-serif;fill:var(--hubink)}
+.run #dial{cursor:default}
+#time{display:flex;direction:ltr;justify-content:center;align-items:flex-start}
+#time label{flex:1 1 0;max-width:150px;display:flex;flex-direction:column;align-items:center;font-size:14px}
+#time b{font:500 clamp(52px,8vw,96px)/1.15 Jost,system-ui,sans-serif}
+#time input{width:100%;border:0;border-radius:14px;background:none;color:inherit;text-align:center;font:500 clamp(60px,9vw,108px)/1.1 Jost,system-ui,sans-serif;padding:0}
+#time input:not([readonly]):hover{background:var(--soft)}
+#say{min-height:62px;margin:6px 0 10px;text-align:center;font-size:17px;display:grid;place-content:center}
+#say small{font-size:15px;font-weight:400}
+.ring #msg{font-size:30px;font-weight:700;line-height:1.2}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button,select{min-height:46px;border:0;border-radius:23px;padding:0 18px;font:inherit;font-weight:600;line-height:1.3;background:var(--soft);color:var(--ink);cursor:pointer}
+select{max-width:100%;padding-inline:14px}
+option{background:light-dark(#fff,#2b0f0a);color:var(--ink)}
+#main button{min-height:64px;border-radius:32px}
+#go{flex:1 1 170px}
+#main #go{font-size:21px;background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#plus{margin:14px 0}
+#plus button{background:none;box-shadow:inset 0 0 0 2px var(--ink)}
+#sets{margin:0 0 22px}
+#sound{max-width:210px}
+#opts{align-items:center}
+main p{margin:10px auto 0;max-width:60ch;text-align:center;font-size:14px;line-height:1.5}
+#opts label{display:flex;align-items:center;gap:8px;min-height:46px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--btn)}
+input[type=range]{width:110px;height:44px;accent-color:var(--btn)}
+@media(prefers-reduced-motion:no-preference){.loud #dial{animation:shake .5s infinite}@keyframes shake{0%,50%,100%{transform:none}10%,30%{transform:rotate(-2.5deg)}20%,40%{transform:rotate(2.5deg)}}}
+@media(max-width:640px){main{grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}#dial{max-width:min(330px,44vh)}#time input{font-size:68px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><h1 data-t="0">Online timer</h1>
+<select id="lang" data-a="18" aria-label="Language"></select></header>
+<main>
+<svg id="dial" viewBox="0 0 400 400" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="1440">
+<circle cx="200" cy="200" r="198" fill="var(--rim)"/><circle cx="200" cy="200" r="184" fill="var(--face)"/>
+<path id="slice" fill="var(--slice)"/><g id="marks"></g>
+<g id="hand"><path d="M196 200V70a4 4 0 0 1 8 0V200z" fill="var(--hub)"/></g>
+<circle cx="200" cy="200" r="42" fill="var(--hub)"/><text id="unit" x="200" y="200"></text>
+</svg>
+<section>
+<div id="time">
+<label><input id="h" inputmode="numeric" autocomplete="off" value="00"><span data-t="8">hours</span></label><b>:</b>
+<label><input id="m" inputmode="numeric" autocomplete="off" value="05"><span data-t="9">minutes</span></label><b>:</b>
+<label><input id="s" inputmode="numeric" autocomplete="off" value="00"><span data-t="10">seconds</span></label>
+</div>
+<div id="say" role="status"><span id="msg"></span><small id="when"></small></div>
+<div id="main" class="row"><button id="go">Start</button><button id="reset" data-t="4">Reset</button></div>
+<div id="plus" class="row"></div>
+<div id="sets" class="row"></div>
+<div id="opts" class="row">
+<select id="sound" data-a="11" aria-label="Alarm sound"><option value="bell" data-t="12">Bell</option><option value="beep" data-t="13">Beep</option><option value="tune" data-t="14">Melody</option><option value="school" data-t="22">School chime</option><option value="door" data-t="23">Doorbell</option><option value="gong" data-t="24">Gong</option><option value="cuckoo" data-t="25">Cuckoo</option><option value="clock" data-t="26">Alarm clock</option><option value="none" data-t="15">Silent</option></select>
+<input id="vol" type="range" min="0" max="100" value="70" data-a="20" aria-label="Volume">
+<button id="add" data-t="27">Add a sound</button><input id="file" type="file" accept="audio/*" hidden>
+<button id="del" data-t="29" hidden>Delete this sound</button>
+<label><input id="rep" type="checkbox"><span data-t="16">Repeat</span></label>
+<label><input id="bg" type="checkbox" checked><span data-t="31">Alert me in the background</span></label>
+<button id="full" data-t="17">Full screen</button>
+</div>
+<p id="types"></p><p data-t="34">You can switch tabs or apps, but no sound plays if you close this page.</p>
+</section>
+</main>
+</div>
+<script>
+{
+// 言語を追加するには、この表に1行足すだけです（並び順は en と同じ。先頭は言語名）。
+// 0 title,1 start,2 pause,3 resume,4 reset,5 done,6 stop,7 ends at,8 h,9 m,10 s,11 sound,12 bell,13 beep,14 melody,15 silent,16 repeat,17 fullscreen,18 language,19 hint,20 volume,21 automatic,22 school chime,23 doorbell,24 gong,25 cuckoo,26 alarm clock,27 add sound,28 bad file,29 delete sound,30 file types,31 background,32 ended at,33 page description,34 keep open
+const T={
+en:['English','Online timer','Start','Pause','Resume','Reset','Time’s up!','Stop','Ends at {t}','hours','minutes','seconds','Alarm sound','Bell','Beep','Melody','Silent','Repeat','Full screen','Language','Turn the dial or type a time','Volume','Automatic','School chime','Doorbell','Gong','Cuckoo','Alarm clock','Add a sound','This audio file can’t be used','Delete this sound','Files you can add: {f} (up to {s})','Alert me in the background','Ended at {t}','Free online countdown timer with an alarm. Opens in your browser on phones and computers, with nothing to install.','You can switch tabs or apps, but no sound plays if you close this page.'],
+ja:['日本語','オンラインタイマー','スタート','一時停止','再開','リセット','時間です！','止める','{t} に終了','時間','分','秒','アラーム音','ベル','電子音','メロディー','音なし','くり返す','全画面','言語','文字盤を回すか、数字を入力してください','音量','自動','学校のチャイム','ドアチャイム','ゴング','カッコウ','目覚まし時計','音を追加','この音声ファイルは使えません','この音を削除','追加できるファイル：{f}（{s}まで）','バックグラウンドでも知らせる','{t} に終了しました','無料で使えるオンラインタイマー。インストール不要で、スマホでもパソコンでもブラウザを開くだけ。時間になるとアラーム音でお知らせします。','ほかのタブやアプリに切り替えても動きますが、このページを閉じると音は鳴りません。'],
+'zh-CN':['简体中文','在线计时器','开始','暂停','继续','重置','时间到！','停止','{t} 结束','小时','分钟','秒','提示音','铃声','蜂鸣','旋律','静音','重复','全屏','语言','转动表盘或输入时间','音量','自动','学校铃声','门铃','锣声','布谷鸟','闹钟','添加声音','无法使用此音频文件','删除此声音','可添加的文件：{f}（最大 {s}）','在后台也提醒我','已于 {t} 结束','免费在线计时器，时间到会响铃提醒。无需安装，用手机或电脑的浏览器打开即可使用。','切换到其他标签页或应用时仍会运行，但关闭此页面后不会响铃。'],
+'zh-TW':['繁體中文','線上計時器','開始','暫停','繼續','重設','時間到！','停止','{t} 結束','小時','分鐘','秒','提示音','鈴聲','嗶聲','旋律','靜音','重複','全螢幕','語言','轉動錶盤或輸入時間','音量','自動','學校鐘聲','門鈴','鑼聲','布穀鳥','鬧鐘','新增聲音','無法使用此音訊檔','刪除此聲音','可新增的檔案：{f}（上限 {s}）','在背景也提醒我','已於 {t} 結束','免費線上計時器，時間到會響鈴提醒。無須安裝，用手機或電腦的瀏覽器開啟即可使用。','切換到其他分頁或應用程式時仍會運作，但關閉此頁面後不會響鈴。'],
+ko:['한국어','온라인 타이머','시작','일시정지','계속','초기화','시간이 다 됐습니다!','중지','{t}에 종료','시간','분','초','알람 소리','벨','전자음','멜로디','무음','반복','전체 화면','언어','다이얼을 돌리거나 시간을 입력하세요','음량','자동','학교 종소리','초인종','징','뻐꾸기','자명종','소리 추가','이 오디오 파일은 사용할 수 없습니다','이 소리 삭제','추가할 수 있는 파일: {f} (최대 {s})','백그라운드에서도 알림','{t}에 종료됨','무료 온라인 타이머. 설치할 필요 없이 휴대폰이나 컴퓨터의 브라우저에서 바로 사용하고, 시간이 되면 알람 소리로 알려 줍니다.','다른 탭이나 앱으로 전환해도 작동하지만, 이 페이지를 닫으면 소리가 나지 않습니다.'],
+es:['Español','Temporizador online','Iniciar','Pausar','Reanudar','Restablecer','¡Se acabó el tiempo!','Detener','Hora de fin: {t}','horas','minutos','segundos','Sonido de alarma','Campana','Pitido','Melodía','Sin sonido','Repetir','Pantalla completa','Idioma','Gira el dial o escribe el tiempo','Volumen','Automático','Campana escolar','Timbre','Gong','Cuco','Despertador','Añadir sonido','No se puede usar este archivo de audio','Eliminar este sonido','Archivos que puedes añadir: {f} (hasta {s})','Avisarme en segundo plano','Hora a la que terminó: {t}','Temporizador online gratis con alarma. Funciona en el navegador del móvil o del ordenador, sin instalar nada.','Puedes cambiar de pestaña o de aplicación, pero no sonará si cierras esta página.'],
+pt:['Português','Timer online','Iniciar','Pausar','Continuar','Redefinir','O tempo acabou!','Parar','Término: {t}','horas','minutos','segundos','Som do alarme','Sino','Bipe','Melodia','Sem som','Repetir','Tela cheia','Idioma','Gire o mostrador ou digite o tempo','Volume','Automático','Sinal da escola','Campainha','Gongo','Cuco','Despertador','Adicionar som','Não é possível usar este arquivo de áudio','Excluir este som','Arquivos que você pode adicionar: {f} (até {s})','Avisar em segundo plano','Terminou: {t}','Timer online grátis com alarme. Funciona no navegador do celular ou do computador, sem instalar nada.','Você pode trocar de aba ou de aplicativo, mas não haverá som se fechar esta página.'],
+fr:['Français','Minuteur en ligne','Démarrer','Pause','Reprendre','Réinitialiser','C’est terminé !','Arrêter','Fin à {t}','heures','minutes','secondes','Son de l’alarme','Cloche','Bip','Mélodie','Silencieux','Répéter','Plein écran','Langue','Tournez le cadran ou saisissez une durée','Volume','Automatique','Carillon d’école','Sonnette','Gong','Coucou','Réveil','Ajouter un son','Ce fichier audio est inutilisable','Supprimer ce son','Fichiers acceptés : {f} (jusqu’à {s})','M’avertir en arrière-plan','Terminé à {t}','Minuteur en ligne gratuit avec alarme. Il fonctionne dans le navigateur, sur téléphone comme sur ordinateur, sans installation.','Vous pouvez changer d’onglet ou d’application, mais rien ne sonnera si vous fermez cette page.'],
+de:['Deutsch','Online-Timer','Start','Pause','Fortsetzen','Zurücksetzen','Die Zeit ist um!','Stopp','Endet um {t}','Stunden','Minuten','Sekunden','Alarmton','Glocke','Piepton','Melodie','Stumm','Wiederholen','Vollbild','Sprache','Scheibe drehen oder Zeit eingeben','Lautstärke','Automatisch','Schulgong','Türklingel','Gong','Kuckuck','Wecker','Ton hinzufügen','Diese Audiodatei kann nicht verwendet werden','Diesen Ton löschen','Mögliche Dateien: {f} (bis {s})','Auch im Hintergrund melden','Beendet um {t}','Kostenloser Online-Timer mit Alarm. Läuft im Browser auf Handy und Computer, ganz ohne Installation.','Sie können Tab oder App wechseln. Wenn Sie diese Seite schließen, ertönt kein Alarm.'],
+it:['Italiano','Timer online','Avvia','Pausa','Riprendi','Azzera','Tempo scaduto!','Ferma','Fine: {t}','ore','minuti','secondi','Suono della sveglia','Campana','Bip','Melodia','Silenzioso','Ripeti','Schermo intero','Lingua','Gira il quadrante o inserisci il tempo','Volume','Automatico','Campanella','Campanello','Gong','Cucù','Sveglia','Aggiungi suono','Impossibile usare questo file audio','Elimina questo suono','File che puoi aggiungere: {f} (fino a {s})','Avvisami in background','Terminato: {t}','Timer online gratuito con sveglia. Funziona nel browser del telefono o del computer, senza installare nulla.','Puoi cambiare scheda o app, ma non suonerà se chiudi questa pagina.'],
+nl:['Nederlands','Online timer','Start','Pauze','Hervatten','Resetten','De tijd is om!','Stop','Eindigt om {t}','uren','minuten','seconden','Alarmgeluid','Bel','Piep','Melodie','Stil','Herhalen','Volledig scherm','Taal','Draai aan de schijf of typ een tijd','Volume','Automatisch','Schoolbel','Deurbel','Gong','Koekoek','Wekker','Geluid toevoegen','Dit audiobestand kan niet worden gebruikt','Dit geluid verwijderen','Bestanden die je kunt toevoegen: {f} (tot {s})','Ook op de achtergrond melden','Geëindigd om {t}','Gratis online timer met alarm. Werkt in de browser op telefoon en computer, zonder installatie.','Je kunt van tabblad of app wisselen, maar er klinkt geen alarm als je deze pagina sluit.'],
+sv:['Svenska','Timer online','Starta','Pausa','Fortsätt','Återställ','Tiden är ute!','Stoppa','Slutar kl. {t}','timmar','minuter','sekunder','Alarmljud','Klocka','Pip','Melodi','Ljudlöst','Upprepa','Helskärm','Språk','Vrid på urtavlan eller skriv en tid','Volym','Automatiskt','Skolklocka','Dörrklocka','Gonggong','Gök','Väckarklocka','Lägg till ljud','Ljudfilen kan inte användas','Ta bort ljudet','Filer du kan lägga till: {f} (högst {s})','Meddela mig även i bakgrunden','Slutade kl. {t}','Gratis timer online med alarm. Fungerar i webbläsaren på mobil och dator, utan installation.','Du kan byta flik eller app, men inget ljud hörs om du stänger sidan.'],
+pl:['Polski','Minutnik online','Start','Pauza','Wznów','Resetuj','Czas minął!','Zatrzymaj','Koniec o {t}','godziny','minuty','sekundy','Dźwięk alarmu','Dzwonek','Sygnał','Melodia','Bez dźwięku','Powtarzaj','Pełny ekran','Język','Obróć tarczę lub wpisz czas','Głośność','Automatycznie','Dzwonek szkolny','Dzwonek do drzwi','Gong','Kukułka','Budzik','Dodaj dźwięk','Nie można użyć tego pliku audio','Usuń ten dźwięk','Obsługiwane pliki: {f} (do {s})','Powiadamiaj też w tle','Zakończono o {t}','Darmowy minutnik online z alarmem. Działa w przeglądarce na telefonie i komputerze, bez instalacji.','Możesz przejść do innej karty lub aplikacji, ale po zamknięciu tej strony alarm nie zadzwoni.'],
+uk:['Українська','Онлайн-таймер','Старт','Пауза','Продовжити','Скинути','Час вийшов!','Зупинити','Завершиться о {t}','години','хвилини','секунди','Звук сигналу','Дзвінок','Писк','Мелодія','Без звуку','Повторювати','На весь екран','Мова','Поверніть диск або введіть час','Гучність','Автоматично','Шкільний дзвінок','Дверний дзвінок','Гонг','Зозуля','Будильник','Додати звук','Цей аудіофайл не можна використати','Видалити цей звук','Підтримувані файли: {f} (до {s})','Сповіщати й у фоновому режимі','Завершено о {t}','Безкоштовний онлайн-таймер із сигналом. Працює в браузері на телефоні та комп’ютері без встановлення.','Можна перейти на іншу вкладку чи в іншу програму, але якщо закрити цю сторінку, сигналу не буде.'],
+ru:['Русский','Онлайн-таймер','Старт','Пауза','Продолжить','Сбросить','Время вышло!','Остановить','Закончится в {t}','часы','минуты','секунды','Звук сигнала','Звонок','Писк','Мелодия','Без звука','Повторять','На весь экран','Язык','Поверните диск или введите время','Громкость','Автоматически','Школьный звонок','Дверной звонок','Гонг','Кукушка','Будильник','Добавить звук','Этот аудиофайл нельзя использовать','Удалить этот звук','Поддерживаемые файлы: {f} (до {s})','Сообщать и в фоновом режиме','Завершено в {t}','Бесплатный онлайн-таймер с сигналом. Работает в браузере на телефоне и компьютере без установки.','Можно перейти на другую вкладку или в другое приложение, но если закрыть эту страницу, сигнала не будет.'],
+tr:['Türkçe','Çevrimiçi zamanlayıcı','Başlat','Duraklat','Devam et','Sıfırla','Süre doldu!','Durdur','Bitiş: {t}','saat','dakika','saniye','Alarm sesi','Zil','Bip','Melodi','Sessiz','Tekrarla','Tam ekran','Dil','Kadranı çevirin veya süreyi yazın','Ses düzeyi','Otomatik','Okul zili','Kapı zili','Gong','Guguk kuşu','Çalar saat','Ses ekle','Bu ses dosyası kullanılamıyor','Bu sesi sil','Ekleyebileceğiniz dosyalar: {f} (en fazla {s})','Arka planda da haber ver','Bittiği saat: {t}','Alarmlı ücretsiz çevrimiçi zamanlayıcı. Telefonda ve bilgisayarda, kurulum gerektirmeden tarayıcıda çalışır.','Başka sekmeye veya uygulamaya geçebilirsiniz, ancak bu sayfayı kapatırsanız ses çalmaz.'],
+ar:['العربية','مؤقّت عبر الإنترنت','ابدأ','إيقاف مؤقت','استئناف','إعادة ضبط','انتهى الوقت!','إيقاف','ينتهي في {t}','ساعات','دقائق','ثوانٍ','صوت التنبيه','جرس','صفير','لحن','صامت','تكرار','ملء الشاشة','اللغة','أدر القرص أو اكتب الوقت','مستوى الصوت','تلقائي','جرس المدرسة','جرس الباب','غونغ','طائر الوقواق','منبّه','إضافة صوت','لا يمكن استخدام هذا الملف الصوتي','حذف هذا الصوت','الملفات التي يمكن إضافتها: {f} (حتى {s})','التنبيه في الخلفية أيضًا','انتهى في {t}','مؤقّت مجاني عبر الإنترنت مع منبّه. يعمل في المتصفح على الهاتف والكمبيوتر دون تثبيت أي شيء.','يمكنك الانتقال إلى علامة تبويب أو تطبيق آخر، لكن لن يصدر أي صوت إذا أغلقت هذه الصفحة.'],
+fa:['فارسی','تایمر آنلاین','شروع','مکث','ادامه','بازنشانی','زمان تمام شد!','توقف','پایان در {t}','ساعت','دقیقه','ثانیه','صدای هشدار','زنگ','بوق','ملودی','بی‌صدا','تکرار','تمام‌صفحه','زبان','صفحه را بچرخانید یا زمان را وارد کنید','بلندی صدا','خودکار','زنگ مدرسه','زنگ در','گونگ','فاخته','ساعت زنگ‌دار','افزودن صدا','این فایل صوتی قابل استفاده نیست','حذف این صدا','فایل‌های قابل افزودن: {f} (حداکثر {s})','در پس‌زمینه هم خبر بده','در {t} پایان یافت','تایمر آنلاین رایگان با زنگ هشدار. بدون نصب، در مرورگر گوشی و رایانه کار می‌کند.','می‌توانید به زبانه یا برنامهٔ دیگری بروید، اما اگر این صفحه را ببندید صدایی پخش نمی‌شود.'],
+hi:['हिन्दी','ऑनलाइन टाइमर','शुरू करें','रोकें','जारी रखें','रीसेट करें','समय पूरा हुआ!','बंद करें','{t} पर समाप्त','घंटे','मिनट','सेकंड','अलार्म की आवाज़','घंटी','बीप','धुन','बिना आवाज़','दोहराएँ','पूरी स्क्रीन','भाषा','डायल घुमाएँ या समय लिखें','आवाज़ का स्तर','अपने-आप','स्कूल की घंटी','दरवाज़े की घंटी','घंटा (गोंग)','कोयल','अलार्म घड़ी','आवाज़ जोड़ें','इस ऑडियो फ़ाइल का उपयोग नहीं हो सकता','यह आवाज़ हटाएँ','जोड़ी जा सकने वाली फ़ाइलें: {f} ({s} तक)','बैकग्राउंड में भी सूचना दें','{t} पर समाप्त हुआ','अलार्म वाला मुफ़्त ऑनलाइन टाइमर। फ़ोन और कंप्यूटर के ब्राउज़र में चलता है, कुछ भी इंस्टॉल नहीं करना पड़ता।','आप दूसरे टैब या ऐप पर जा सकते हैं, लेकिन यह पेज बंद करने पर आवाज़ नहीं आएगी।'],
+bn:['বাংলা','অনলাইন টাইমার','শুরু করুন','বিরতি','চালিয়ে যান','রিসেট করুন','সময় শেষ!','বন্ধ করুন','শেষ হবে: {t}','ঘণ্টা','মিনিট','সেকেন্ড','অ্যালার্মের শব্দ','ঘণ্টাধ্বনি','বিপ','সুর','নিঃশব্দ','পুনরাবৃত্তি','পূর্ণ স্ক্রিন','ভাষা','ডায়াল ঘোরান বা সময় লিখুন','ভলিউম','স্বয়ংক্রিয়','স্কুলের ঘণ্টা','দরজার ঘণ্টা','গং','কোকিল','অ্যালার্ম ঘড়ি','শব্দ যোগ করুন','এই অডিও ফাইলটি ব্যবহার করা যাবে না','এই শব্দ মুছুন','যোগ করা যায় এমন ফাইল: {f} (সর্বোচ্চ {s})','ব্যাকগ্রাউন্ডেও জানান','শেষ হয়েছে: {t}','অ্যালার্মসহ বিনামূল্যের অনলাইন টাইমার। কিছু ইনস্টল না করেই ফোন ও কম্পিউটারের ব্রাউজারে চলে।','অন্য ট্যাব বা অ্যাপে যেতে পারেন, কিন্তু এই পৃষ্ঠা বন্ধ করলে কোনো শব্দ হবে না।'],
+id:['Bahasa Indonesia','Timer online','Mulai','Jeda','Lanjutkan','Atur ulang','Waktu habis!','Hentikan','Selesai pukul {t}','jam','menit','detik','Suara alarm','Bel','Bip','Melodi','Tanpa suara','Ulangi','Layar penuh','Bahasa','Putar dial atau ketik waktunya','Volume','Otomatis','Bel sekolah','Bel pintu','Gong','Burung kukuk','Jam weker','Tambah suara','File audio ini tidak dapat digunakan','Hapus suara ini','File yang bisa ditambahkan: {f} (maksimal {s})','Beri tahu juga di latar belakang','Selesai pada {t}','Timer online gratis dengan alarm. Berjalan di browser ponsel dan komputer tanpa perlu instalasi.','Anda bisa berpindah tab atau aplikasi, tetapi alarm tidak berbunyi jika halaman ini ditutup.'],
+ms:['Bahasa Melayu','Pemasa dalam talian','Mula','Jeda','Sambung','Tetapkan semula','Masa tamat!','Henti','Tamat pada {t}','jam','minit','saat','Bunyi penggera','Loceng','Bip','Melodi','Senyap','Ulang','Skrin penuh','Bahasa','Putar dail atau taip masa','Kelantangan','Automatik','Loceng sekolah','Loceng pintu','Gong','Burung tekukur','Jam loceng','Tambah bunyi','Fail audio ini tidak boleh digunakan','Padam bunyi ini','Fail yang boleh ditambah: {f} (sehingga {s})','Maklumkan juga di latar belakang','Telah tamat pada {t}','Pemasa dalam talian percuma dengan penggera. Berfungsi dalam pelayar telefon dan komputer tanpa pemasangan.','Anda boleh bertukar tab atau aplikasi, tetapi tiada bunyi jika halaman ini ditutup.'],
+vi:['Tiếng Việt','Hẹn giờ trực tuyến','Bắt đầu','Tạm dừng','Tiếp tục','Đặt lại','Hết giờ!','Dừng','Kết thúc lúc {t}','giờ','phút','giây','Âm báo','Chuông','Bíp','Giai điệu','Im lặng','Lặp lại','Toàn màn hình','Ngôn ngữ','Xoay mặt đồng hồ hoặc nhập thời gian','Âm lượng','Tự động','Chuông trường học','Chuông cửa','Cồng','Chim cúc cu','Đồng hồ báo thức','Thêm âm thanh','Không dùng được tệp âm thanh này','Xóa âm thanh này','Tệp có thể thêm: {f} (tối đa {s})','Báo cả khi chạy nền','Đã kết thúc lúc {t}','Đồng hồ hẹn giờ trực tuyến miễn phí có chuông báo. Chạy ngay trên trình duyệt điện thoại và máy tính, không cần cài đặt.','Bạn có thể chuyển sang thẻ hoặc ứng dụng khác, nhưng chuông sẽ không kêu nếu đóng trang này.'],
+th:['ไทย','ตัวจับเวลาออนไลน์','เริ่ม','หยุดชั่วคราว','ทำต่อ','รีเซ็ต','หมดเวลาแล้ว!','หยุด','สิ้นสุดเวลา {t}','ชั่วโมง','นาที','วินาที','เสียงเตือน','กระดิ่ง','เสียงบี๊บ','ทำนองเพลง','ปิดเสียง','ทำซ้ำ','เต็มหน้าจอ','ภาษา','หมุนหน้าปัดหรือพิมพ์เวลา','ระดับเสียง','อัตโนมัติ','ระฆังโรงเรียน','กริ่งประตู','ฆ้อง','นกกาเหว่า','นาฬิกาปลุก','เพิ่มเสียง','ใช้ไฟล์เสียงนี้ไม่ได้','ลบเสียงนี้','ไฟล์ที่เพิ่มได้: {f} (ไม่เกิน {s})','แจ้งเตือนแม้อยู่เบื้องหลัง','สิ้นสุดแล้วเมื่อ {t}','ตัวจับเวลาออนไลน์ฟรีพร้อมเสียงเตือน ใช้ได้ในเบราว์เซอร์ทั้งบนมือถือและคอมพิวเตอร์ โดยไม่ต้องติดตั้ง','สลับไปแท็บหรือแอปอื่นได้ แต่จะไม่มีเสียงเตือนหากปิดหน้านี้']};
+const $=i=>document.getElementById(i),root=document.documentElement,KEY='online-timer';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+
+// ---- 言語の判定：言語別ページ（/timer/ja/ など）→ URLの ?lang= → 手動選択 → ブラウザの優先言語順 → 英語 ----
+const match=tag=>{
+  const p=String(tag||'').toLowerCase().split(/[-_]/);
+  if(p[0]==='zh')return p.includes('hant')||!p.includes('hans')&&p.some(x=>/^(tw|hk|mo)$/.test(x))?'zh-TW':'zh-CN';
+  const b=p[0]==='in'?'id':p[0];
+  return Object.hasOwn(T,b)?b:null;
+};
+const prefs=()=>navigator.languages?.length?navigator.languages:[navigator.language];
+const detect=()=>{for(const l of prefs()){const m=match(l);if(m)return m}return'en'};
+let chosen=match(saved.lang)||'';                                  // 手動で選んだ言語だけを保存する
+let pick=match(root.dataset.lang)||match(new URLSearchParams(location.search).get('lang'))||chosen,lang='en',loc='en';
+const base=root.dataset.base?new URL(root.dataset.base,location.href):null;   // 公開用ページにだけ付く（build.mjs）
+const t=i=>T[lang][i+1];
+const span=s=>new Intl.NumberFormat(loc,{style:'unit',unit:s<60?'second':'minute',unitDisplay:'short'}).format(s<60?s:s/60);
+
+// ---- 状態 ----
+let total=Number.isFinite(saved.total)?Math.min(86399,Math.max(0,saved.total)):300,left=total*1000,end=0,mode='idle',dragging=false;
+let sound=typeof saved.sound==='string'?saved.sound:'bell',notice=0;
+if(Number.isFinite(saved.vol))$('vol').value=saved.vol;
+$('rep').checked=!!saved.rep;$('bg').checked=saved.bg!==false;
+const later=()=>{const len=total*1000;end+=len*(Math.floor((Date.now()-end)/len)+1)};   // くり返しの次の終了時刻
+if(saved.mode==='run'&&saved.end>0){
+  end=saved.end;mode='run';
+  if(end<=Date.now()){if(saved.rep&&total>0)later();else{mode='ring';left=0}}           // 閉じている間に終わっていた
+}else if(saved.mode==='ring'&&saved.end>0){mode='ring';end=saved.end;left=0}
+else if(saved.mode==='pause'&&saved.left>0){mode='pause';left=saved.left}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({total,left,end,mode,lang:chosen,bg:$('bg').checked,sound,vol:+$('vol').value,rep:$('rep').checked}))}catch{}};
+
+// ---- 音 ----
+// 1つの<audio>だけで鳴らす。計測中はほぼ無音の音を流し続け、裏のタブや画面ロック中も止められにくくする
+const au=new Audio();au.preload='auto';
+au.volume=.5;const fixed=au.volume!==.5;                           // iPhoneは音量を変えられないので、音そのものに反映する
+const level=()=>($('vol').value/100)**2;
+let unlocked=false,stopAt=0,quiet=0,clip='',cx,out;
+const wav=(data,sr)=>{
+  const b=new DataView(new ArrayBuffer(44+data.length*2)),s=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+  s(0,'RIFF');b.setUint32(4,36+data.length*2,true);s(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);
+  b.setUint32(24,sr,true);b.setUint32(28,sr*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);s(36,'data');b.setUint32(40,data.length*2,true);
+  data.forEach((v,i)=>b.setInt16(44+i*2,Math.max(-1,Math.min(1,v))*32767,true));
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
+};
+const hum=wav(Float32Array.from({length:80000},(_,i)=>6e-4*Math.sin(i*2*Math.PI*40/8000)),8000);
+const start=(src,loop,vol)=>{
+  if(au.src!==src)au.src=src;else if(src!==hum)au.currentTime=0;
+  au.loop=loop;au.volume=vol;au.play().then(()=>{unlocked=true},()=>{});
+};
+// 鳴り終わったあとの状態に戻す
+const rest=()=>{stopAt=0;if(mode==='run'&&$('bg').checked)start(hum,true,1);else au.pause()};
+// 最初の操作で、あとから自動で鳴らせるようにしておく
+const wake=()=>{
+  if(unlocked||!au.paused)return;
+  if(navigator.audioSession)try{navigator.audioSession.type=$('bg').checked?'playback':'auto'}catch{}
+  au.src=hum;au.loop=true;au.volume=1;au.play().then(()=>{unlocked=true;if(!stopAt)rest()},()=>{});
+};
+const note=(f,at,len,v,type='sine')=>{
+  const o=cx.createOscillator(),g=cx.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+len);
+  o.connect(g).connect(out);o.start(at);o.stop(at+len);
+};
+const bell=(f,at,len,v)=>[[1,1],[2,.35],[3,.15],[4.2,.08]].forEach(([m,k])=>note(f*m,at,len/Math.sqrt(m),v*k));
+// 音を増やすには [くり返し間隔(秒), 鳴らし方] を足し（音は間隔の中に収める）、#sound に option を追加する
+const SOUNDS={
+  bell:[1.6,a=>[[880,.5],[2429,.22],[4752,.1]].forEach(([f,v])=>note(f,a,1.5,v))],
+  beep:[1.2,a=>{for(let j=0;j<4;j++)note(2000,a+j*.16,.1,.4,'square')}],
+  tune:[2.4,a=>[523,659,784,1047,784,1047].forEach((f,j)=>note(f,a+j*.2,.7,.5,'triangle'))],
+  school:[7.5,a=>[440,349.2,392,261.6,0,261.6,392,440,349.2].forEach((f,j)=>f&&bell(f,a+j*.65,2,.4))],
+  door:[2.6,a=>{bell(659.3,a,1.4,.5);bell(523.3,a+.6,1.8,.5)}],
+  gong:[4.5,a=>[[98,.35],[147,.25],[233,.2],[311,.14],[466,.1],[587,.06]].forEach(([f,v],j)=>note(f,a,4.2-j*.45,v))],
+  cuckoo:[1.9,a=>{note(784,a,.4,.7);note(622.3,a+.45,.6,.7);note(1568,a,.3,.08);note(1244.6,a+.45,.4,.08)}],
+  clock:[1.1,a=>{for(let j=0;j<14;j++)note(j%2?1250:1480,a+j*.055,.07,.45,'triangle')}]};
+const render=async(sec,play)=>{
+  cx=new OfflineAudioContext(1,Math.ceil(sec*44100),44100);out=cx.createGain();out.gain.value=fixed?level():1;out.connect(cx.destination);
+  play(0);return wav((await cx.startRendering()).getChannelData(0),44100);
+};
+// sec秒ぶん鳴らす（0なら試し聞き1回）。音なしでも、その間は文字盤を揺らす
+const ring=sec=>{
+  stopAt=Date.now()+(sec||(mine.has(sound)?5:SOUNDS[sound]?.[0]||0))*1000;
+  if(sound==='none'||!clip){if(mode!=='run')au.pause();return}
+  start(clip,sec>0,fixed?1:level());
+};
+
+// ---- 自分で追加した音（この端末のブラウザ内だけに保存） ----
+const mine=new Map(),own={key:'',buf:null};
+const store=async(how,run)=>{
+  const db=await new Promise((ok,no)=>{const r=indexedDB.open(KEY,1);r.onupgradeneeded=()=>r.result.createObjectStore('sounds',{keyPath:'key'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+  try{return await new Promise((ok,no)=>{const x=db.transaction('sounds',how),r=run(x.objectStore('sounds'));x.oncomplete=()=>ok(r.result);x.onerror=x.onabort=()=>no(x.error)})}finally{db.close()}
+};
+const prepare=async key=>{
+  const rec=mine.get(key);
+  if(key==='none')return'';
+  if(!rec)return render(...(SOUNDS[key]||SOUNDS.bell));
+  if(!fixed)return URL.createObjectURL(new Blob([rec.data],{type:rec.type||''}));
+  const b=await new OfflineAudioContext(1,1,44100).decodeAudioData(rec.data.slice(0));
+  return render(Math.min(60,b.duration),()=>{const s=cx.createBufferSource();s.buffer=b;s.connect(out);s.start()});
+};
+let turnNo=0;
+const choose=async key=>{
+  sound=key;$('sound').value=key;$('del').hidden=!mine.has(key);save();
+  const no=++turnNo;let url='';
+  try{url=await prepare(key)}catch{warn();url=await prepare('bell')}
+  if(no!==turnNo){if(url)URL.revokeObjectURL(url);return}
+  const old=clip;clip=url;if(old&&au.src!==old)URL.revokeObjectURL(old);
+};
+// このブラウザで再生できる形式だけを案内する
+const TYPES=[['MP3','audio/mpeg','.mp3'],['WAV','audio/wav','.wav'],['M4A','audio/mp4; codecs="mp4a.40.2"','.m4a'],['AAC','audio/aac','.aac'],['OGG','audio/ogg; codecs="vorbis"','.ogg,.oga'],['Opus','audio/ogg; codecs="opus"','.opus'],['FLAC','audio/flac','.flac'],['WebM','audio/webm; codecs="opus"','.webm,.weba']].filter(x=>au.canPlayType(x[1]));
+$('file').accept='audio/*,'+TYPES.map(x=>x[2]).join();
+const playable=blob=>new Promise((ok,no)=>{
+  const a=new Audio(),u=URL.createObjectURL(blob),end=f=>()=>{clearTimeout(w);a.removeAttribute('src');URL.revokeObjectURL(u);f()},w=setTimeout(end(no),8000);
+  a.preload='metadata';a.onloadedmetadata=end(ok);a.onerror=end(no);a.src=u;
+});
+const list=rec=>{mine.set(rec.key,rec);const o=new Option(rec.name,rec.key);$('sound').querySelector('[value=none]').before(o)};
+const warn=()=>{notice=Date.now()+5000;draw();setTimeout(draw,5100)};
+
+// ---- 計測中は画面を消さない（対応ブラウザのみ） ----
+let lock;
+const awake=async()=>{
+  if(mode==='run'&&document.visibilityState==='visible'&&!lock){
+    try{const l=await navigator.wakeLock.request('screen');if(mode!=='run'||lock){l.release();return}lock=l;l.addEventListener('release',()=>{if(lock===l)lock=null})}catch{}
+  }else if(mode!=='run'&&lock){lock.release();lock=null}
+};
+
+// ---- 裏にいるときの通知とロック画面の操作 ----
+let reg;
+if(base&&navigator.serviceWorker)navigator.serviceWorker.register(new URL('sw.js',base),{scope:base.pathname}).then(r=>{reg=r},()=>{});
+const ask=()=>{try{if($('bg').checked&&self.Notification?.permission==='default')Notification.requestPermission()?.catch?.(()=>{})}catch{}};
+const tell=async()=>{
+  if(!document.hidden||!$('bg').checked||self.Notification?.permission!=='granted')return;
+  const o={body:t(0),tag:KEY,renotify:true,requireInteraction:true,data:location.href};
+  try{if(reg)await reg.showNotification(t(5),o);else{const n=new Notification(t(5),o);n.onclick=()=>{focus();n.close()}}}catch{}
+};
+const untell=()=>reg?.getNotifications({tag:KEY}).then(a=>a.forEach(n=>n.close()),()=>{});
+const media=()=>{
+  const m=navigator.mediaSession;if(!m||!self.MediaMetadata)return;
+  m.metadata=mode==='idle'?null:new MediaMetadata({title:mode==='pause'?clock(Math.ceil(left/1000)):mode==='ring'?t(5):t(7).replace('{t}',hour(end)),artist:t(0)});
+  m.playbackState=mode==='run'||mode==='ring'&&stopAt?'playing':mode==='pause'?'paused':'none';
+};
+try{navigator.mediaSession.setActionHandler('pause',()=>{if(mode==='run'||mode==='ring')go()});navigator.mediaSession.setActionHandler('play',()=>{if(mode==='pause')go()})}catch{}
+
+// ---- 描画 ----
+// 今日でなければ日付も付ける
+const hour=ms=>new Intl.DateTimeFormat(loc,{hour:'numeric',minute:'2-digit',...(new Date(ms).toDateString()===new Date().toDateString()?{}:{month:'short',day:'numeric'})}).format(ms);
+let face;
+const scale=()=>dragging||!total||total>60&&total<=3600?3600:total<=60?60:total<=43200?43200:86400;
+const marks=sc=>{
+  if(face===sc)return;face=sc;
+  const n=sc===43200?12:sc===86400?24:60,step=sc===43200?1:sc===86400?2:5;
+  $('marks').innerHTML=Array.from({length:n},(_,i)=>{const a=i*360/n,on=i%step===0,r=a*Math.PI/180,x=200+147*Math.sin(r),y=200-147*Math.cos(r);
+    return`<path d="M200 19V${on?34:27}" transform="rotate(${a} 200 200)" stroke="var(--ink)" stroke-width="${on?3.5:1.6}"/>`+(on?`<circle cx="${x}" cy="${y}" r="17" fill="var(--face)"/><text x="${x}" y="${y}">${i}</text>`:'')}).join('');
+};
+const two=n=>String(n).padStart(2,'0');
+const clock=s=>(s>=3600?[Math.floor(s/3600),two(Math.floor(s/60)%60),two(s%60)]:[two(Math.floor(s/60)),two(s%60)]).join(':');
+const put=(el,v)=>{if(el.textContent!==v)el.textContent=v};
+const draw=()=>{
+  const ms=mode==='run'?Math.max(0,end-Date.now()):mode==='ring'?0:left,sec=Math.ceil(ms/1000),sc=scale();
+  marks(sc);
+  const f=Math.min(1,ms/1000/sc),a=f*2*Math.PI;
+  $('slice').setAttribute('d',f>=.9999?'M200 16a184 184 0 1 1-.01 0z':f<=0?'':`M200 200V16A184 184 0 ${f>.5?1:0} 1 ${200+184*Math.sin(a)} ${200-184*Math.cos(a)}z`);
+  $('hand').setAttribute('transform',`rotate(${f*360} 200 200)`);
+  put($('unit'),t(sc===60?10:sc===3600?9:8));
+  $('dial').setAttribute('aria-valuenow',Math.round(sec/60));$('dial').setAttribute('aria-valuetext',clock(sec));
+  [['h',Math.floor(sec/3600)],['m',Math.floor(sec/60)%60],['s',sec%60]].forEach(([i,v])=>{const e=$(i);e.readOnly=mode==='run'||mode==='ring';if(document.activeElement!==e||e.readOnly)e.value=two(v)});
+  root.className=mode+(mode==='ring'&&stopAt?' loud':'');
+  put($('go'),t({idle:1,run:2,pause:3,ring:6}[mode]));
+  $('go').disabled=mode==='idle'&&!total&&!document.activeElement?.matches('#time input');
+  $('plus').querySelectorAll('button').forEach(b=>b.disabled=mode==='ring');
+  $('sets').querySelectorAll('button').forEach(b=>b.disabled=mode==='run'||mode==='ring');
+  const soon=mode==='run'?t(7).replace('{t}',hour(end)):'';
+  put($('msg'),mode==='ring'?t(5):Date.now()<notice?t(28):mode==='run'?(Date.now()<quiet?t(5)+' ':'')+soon:mode==='idle'?t(19):'');
+  put($('when'),mode==='ring'?t(32).replace('{t}',hour(end)):'');
+  document.title=mode==='ring'?'⏰ '+t(5):mode==='idle'?t(0):(mode==='pause'?'⏸ ':'')+clock(sec)+' – '+t(0);
+};
+const translate=()=>{
+  lang=pick||detect();
+  const own=prefs().find(l=>match(l)===lang)||lang;               // 地域ごとの時刻表記を尊重
+  try{loc=new Intl.Locale(own,{numberingSystem:'latn'}).toString()}catch{loc=lang}
+  root.lang=lang;root.dir=/^(ar|fa)$/.test(lang)?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(+e.dataset.t));
+  document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',t(+e.dataset.a)));
+  $('dial').setAttribute('aria-label',t(19));
+  $('types').textContent=t(30).replace('{f}',TYPES.map(x=>x[0]).join(' / ')).replace('{s}',new Intl.NumberFormat(loc,{style:'unit',unit:'megabyte',unitDisplay:'short'}).format(20));
+  $('plus').innerHTML=[10,60,300,600].map(n=>`<button data-n="${n}">+${span(n)}</button>`).join('');
+  $('sets').innerHTML=[10,30,60,180,300,600,900,1800,3600].map(n=>`<button data-n="${n}">${span(n)}</button>`).join('');
+  const auto=T[detect()];
+  $('lang').innerHTML=`<option value="">${auto[22]} (${auto[0]})</option>`+Object.entries(T).map(([k,v])=>`<option value="${k}" lang="${k}">${v[0]}</option>`).join('');
+  $('lang').value=pick;draw();media();
+};
+
+// ---- 操作 ----
+const set=s=>{total=Math.min(86399,Math.max(0,Math.round(s)));left=total*1000;mode='idle';rest();untell();save();awake();draw();media()};
+const read=()=>{const v=['h','m','s'].map(i=>parseInt($(i).value.normalize('NFKC').replace(/\D/g,''),10)||0);return v[0]*3600+v[1]*60+v[2]};
+const typed=()=>{if(mode!=='run'&&mode!=='ring'){const v=read();if(v!==Math.ceil(left/1000))set(v)}};
+const go=()=>{
+  if(mode==='ring'){set(total);return}
+  if(mode==='run'){left=Math.max(0,end-Date.now());mode='pause'}
+  else{typed();if(document.activeElement?.matches('#time input'))document.activeElement.blur();if(left<=0)return draw();end=Date.now()+left;mode='run';ask()}
+  rest();save();awake();draw();media();
+};
+const tick=()=>{
+  if(stopAt&&Date.now()>=stopAt){rest();draw();media()}
+  if(mode!=='run')return;
+  const late=Date.now()-end;
+  if(late>=0){
+    if($('rep').checked&&total>0){later();if(late<60000){quiet=Date.now()+3000;ring(3);tell()}}
+    else{mode='ring';left=0;if(late<60000){ring(60);tell()}else rest();awake()}   // 端末の休止などで大きく遅れたときは、鳴らさず終了だけ表示
+    save();media();
+  }
+  draw();
+};
+$('go').onclick=go;
+$('reset').onclick=()=>set(total);
+$('plus').onclick=e=>{
+  const n=+e.target.dataset.n;if(!n)return;
+  if(mode==='run'){end=Math.min(end+n*1000,Date.now()+86399000);total=Math.max(total,Math.ceil((end-Date.now())/1000));save();draw();media()}
+  else if(mode==='pause'){left=Math.min(left+n*1000,86399000);total=Math.max(total,Math.ceil(left/1000));save();draw()}
+  else set(total+n);
+};
+$('sets').onclick=e=>{const n=e.target.dataset.n;if(n)set(+n)};
+for(const i of['h','m','s']){
+  $(i).onfocus=e=>{if(!e.target.readOnly)e.target.select()};
+  $(i).onchange=typed;$(i).onblur=()=>{typed();draw()};
+  $(i).onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&mode!=='run')go()};
+  $(i).oninput=e=>{if(e.isComposing)return;const v=e.target.value.normalize('NFKC').replace(/\D/g,'');e.target.value=v.slice(-2);$('go').disabled=false;
+    if(v.length>=2&&i!=='s')$(i==='h'?'m':'s').focus()};
+}
+// 数字の上でホイール：上で増、下で減（59の次は桁が上がる）。計測中は通常のスクロールのまま
+let roll=0;
+$('time').addEventListener('wheel',e=>{
+  const i=e.target.closest('label')?.querySelector('input').id;
+  if(!i||e.ctrlKey||!e.deltaY||mode==='run'||mode==='ring')return;
+  e.preventDefault();
+  const up=e.deltaY<0?1:-1;
+  if(e.deltaMode===0&&Math.abs(e.deltaY)<40){                     // タッチパッドの細かい動きはためてから1つ進める
+    roll=roll*e.deltaY<0?e.deltaY:roll+e.deltaY;
+    if(Math.abs(roll)<40)return;
+  }
+  roll=0;typed();
+  const n=Math.ceil(left/1000)+up*{h:3600,m:60,s:1}[i];
+  if(n<0||n>86399)return;
+  set(n);
+  const a=document.activeElement;
+  if(a?.matches('#time input')){a.value=two({h:Math.floor(n/3600),m:Math.floor(n/60)%60,s:n%60}[a.id]);a.select()}
+},{passive:false});
+const turn=e=>{
+  const b=$('dial').getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;
+  let m=Math.round(Math.atan2(x,-y)/Math.PI*30+60)%60;
+  const was=Math.round(total/60);                                  // 0と60の境目で値が飛ばないようにする
+  if(dragging&&was>=45&&m<15)m=60;else if(dragging&&was<=15&&m>45)m=0;
+  dragging=true;set(m*60);
+};
+$('dial').onpointerdown=e=>{if(mode==='run'||mode==='ring')return;$('dial').setPointerCapture(e.pointerId);dragging=false;turn(e)};
+$('dial').onpointermove=e=>{if(dragging)turn(e)};
+$('dial').onpointerup=$('dial').onpointercancel=()=>{dragging=false;draw()};
+$('dial').onkeydown=e=>{const d={ArrowUp:60,ArrowRight:60,ArrowDown:-60,ArrowLeft:-60,PageUp:300,PageDown:-300}[e.key];if(d&&mode!=='run'&&mode!=='ring'){e.preventDefault();set(total+d)}};
+$('lang').onchange=e=>{
+  pick=chosen=e.target.value;save();translate();
+  if(base)try{history.replaceState(null,'',new URL(pick?pick.toLowerCase()+'/':'',base))}catch{}   // 計測を止めずにURLだけ合わせる
+};
+$('sound').onchange=async e=>{await choose(e.target.value);ring(mode==='ring'&&stopAt?60:0)};
+$('add').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    if(f.size>20e6)throw 0;
+    const data=await f.arrayBuffer();await playable(new Blob([data],{type:f.type}));notice=0;draw();
+    const rec={key:'own-'+Date.now(),name:f.name.replace(/\.[^.]+$/,''),type:f.type,data};
+    list(rec);store('readwrite',s=>s.put(rec)).catch(()=>{});   // 保存できない環境でも、開いている間は使える
+    await choose(rec.key);ring(mode==='ring'&&stopAt?60:0);
+  }catch{warn()}
+  e.target.value='';
+};
+$('del').onclick=()=>{const k=sound;if(!mine.delete(k))return;$('sound').querySelector('option:checked').remove();store('readwrite',s=>s.delete(k)).catch(()=>{});choose('bell').then(()=>mode==='ring'&&stopAt?ring(60):rest())};
+$('vol').oninput=()=>{if(stopAt&&!fixed)au.volume=level()};
+$('vol').onchange=async()=>{save();if(fixed)await choose(sound);if(mode!=='ring')ring(0);else if(fixed&&stopAt)ring(60)};
+$('rep').onchange=save;
+$('bg').onchange=()=>{save();if($('bg').checked)ask();if(!stopAt)rest()};
+if(!document.fullscreenEnabled)$('full').hidden=true;
+$('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():root.requestFullscreen();p?.catch(()=>{$('full').hidden=true})};
+addEventListener('keydown',e=>{
+  if(e.target.closest?.('input,select,button')||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+  if(e.key===' '){e.preventDefault();go()}else if(e.key.toLowerCase()==='r')set(total);
+});
+addEventListener('click',wake,true);addEventListener('keydown',wake,true);
+addEventListener('languagechange',translate);
+document.addEventListener('visibilitychange',()=>{awake();tick()});
+
+// 裏のタブでも遅れないよう、時計はWorkerで刻む
+try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),200)'],{type:'text/javascript'})));w.onmessage=tick;w.onerror=()=>setInterval(tick,200)}catch{setInterval(tick,200)}
+translate();awake();rest();save();
+store('readonly',s=>s.getAll()).then(a=>a.forEach(list)).catch(()=>{}).finally(()=>choose(sound==='none'||SOUNDS[sound]||mine.has(sound)?sound:'bell'));
+for(const[k,v]of Object.entries(T))if(v.length!==T.en.length)console.error('translation length',k);
+}
+</script>
+</body>
+</html>
